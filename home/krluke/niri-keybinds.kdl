@@ -4,10 +4,15 @@
 
 binds {
     // === App launches (override defaults with custom titles) ===
+    // Super+Enter: open terminal (user preference)
+    Mod+Return hotkey-overlay-title="Terminal: alacritty" { spawn "alacritty"; }
     Mod+T hotkey-overlay-title="Terminal: alacritty" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="App Launcher: fuzzel" { spawn "fuzzel"; }
     Mod+B hotkey-overlay-title="Browser: firefox" { spawn "firefox"; }
     Mod+E hotkey-overlay-title="Yazi file manager" { spawn "alacritty" "-e" "yazi"; }
+
+    // Super+Q: close focused window (user preference)
+    Mod+Q repeat=false { close-window; }
 
     // === Screenshots (require grim, slurp, wl-clipboard) ===
     Print hotkey-overlay-title="Screenshot: full screen to clipboard" {
@@ -28,5 +33,21 @@ binds {
     // === Window management extras ===
     Mod+Shift+F hotkey-overlay-title="Toggle floating" {
         toggle-window-floating;
+    }
+
+    // === Brightness (main XF86 binds live in niri-config.kdl; these are backups) ===
+    // Fn keys on some ThinkPads don't emit XF86 — Mod+F11/F12 always works.
+    // Requires brightnessctl (installed via system packages) + video group.
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up" {
+        spawn-sh "brightnessctl --class=backlight set +10%";
+    }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down" {
+        spawn-sh "brightnessctl --class=backlight set 10%-";
+    }
+    Mod+F11 hotkey-overlay-title="Brightness down (fallback)" {
+        spawn-sh "brightnessctl --class=backlight set 10%-";
+    }
+    Mod+F12 hotkey-overlay-title="Brightness up (fallback)" {
+        spawn-sh "brightnessctl --class=backlight set +10%";
     }
 }

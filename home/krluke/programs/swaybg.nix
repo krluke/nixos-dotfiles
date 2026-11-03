@@ -2,6 +2,8 @@
 {
   home.packages = [ pkgs.swaybg ];
 
+  home.file.".wallpapers/hokusai_wallpaper.jpg".source = ../../../assets/hokusai_wallpaper.jpg;
+
   systemd.user.services.swaybg = {
     Unit = {
       Description = "Wallpaper daemon (swaybg)";
@@ -11,7 +13,7 @@
     };
 
     Service = {
-      ExecStart = "${pkgs.swaybg}/bin/swaybg -i %h/.dotfiles/assets/hokusai_wallpaper.jpg -m fill";
+      ExecStart = "${pkgs.swaybg}/bin/swaybg -i %h/.wallpapers/hokusai_wallpaper.jpg -m fill";
       Restart = "on-failure";
       RestartSec = 3;
     };

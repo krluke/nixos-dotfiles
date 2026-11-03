@@ -1,0 +1,4 @@
+// Autostart managed by home-manager — live-reloaded by niri.
+// NOTE: fcitx5 is intentionally NOT spawned here. It runs as a systemd user
+// service (see programs/fcitx.nix): starting it in the same second as niri
+// left it wedged in state 0 until manually restarted.

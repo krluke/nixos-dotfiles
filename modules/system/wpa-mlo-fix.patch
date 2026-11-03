@@ -1,0 +1,41 @@
+diff -ruN a/wpa_supplicant/config.c b/wpa_supplicant/config.c
+--- a/wpa_supplicant/config.c	2026-10-29 10:03:54.900137140 +0900
++++ b/wpa_supplicant/config.c	2026-10-29 10:04:01.261734587 +0900
+@@ -4945,6 +4945,7 @@
+ 	config->cert_in_cb = DEFAULT_CERT_IN_CB;
+ 	config->wpa_rsc_relaxation = DEFAULT_WPA_RSC_RELAXATION;
+ 	config->extended_key_id = DEFAULT_EXTENDED_KEY_ID;
++	config->disable_btm = 1;
+ 
+ #ifdef CONFIG_MBO
+ 	config->mbo_cell_capa = DEFAULT_MBO_CELL_CAPA;
+diff -ruN a/wpa_supplicant/events.c b/wpa_supplicant/events.c
+--- a/wpa_supplicant/events.c	2026-10-27 16:52:59.197025435 +0900
++++ b/wpa_supplicant/events.c	2026-10-27 16:52:59.199098283 +0900
+@@ -4585,10 +4585,10 @@
+ 
+ 	os_memset(&mlo, 0, sizeof(mlo));
+ 	if (wpas_drv_get_sta_mlo_info(wpa_s, &mlo)) {
+-		wpa_dbg(wpa_s, MSG_ERROR, "Failed to get MLO link info");
+-		wpa_supplicant_deauthenticate(wpa_s,
+-					      WLAN_REASON_DEAUTH_LEAVING);
+-		return -1;
++		wpa_dbg(wpa_s, MSG_INFO,
++			"Failed to get MLO link info; continuing without MLO");
++		wpa_s->valid_links = 0;
++		return 0;
+ 	}
+ 
+ 	if (wpa_s->valid_links == mlo.valid_links) {
+@@ -4634,8 +4634,9 @@
+ 
+ 	os_memset(&drv_mlo, 0, sizeof(drv_mlo));
+ 	if (wpas_drv_get_sta_mlo_info(wpa_s, &drv_mlo)) {
+-		wpa_dbg(wpa_s, MSG_INFO, "Failed to get MLO link info");
+-		return -1;
++		wpa_dbg(wpa_s, MSG_INFO,
++			"Failed to get MLO link info; continuing without MLO");
++		drv_mlo.valid_links = 0;
+ 	}
+ 
+ 	os_memset(&wpa_mlo, 0, sizeof(wpa_mlo));

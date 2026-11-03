@@ -7,5 +7,7 @@
     ./yazi.nix
     ./waybar.nix
     ./swaybg.nix
+    ./niri.nix
+    ./fcitx.nix
   ];
 }
