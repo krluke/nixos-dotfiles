@@ -7,5 +7,6 @@
     ./nix-settings.nix
     ./power.nix
     ./wpa-mlo-fix.nix
+    ./wifi-debug.nix
   ];
 }

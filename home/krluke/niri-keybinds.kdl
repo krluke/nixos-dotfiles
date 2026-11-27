@@ -15,14 +15,21 @@ binds {
     Mod+Q repeat=false { close-window; }
 
     // === Screenshots (require grim, slurp, wl-clipboard) ===
+    // Many laptop keyboards have no Print key, so Mod-based backups are provided.
     Print hotkey-overlay-title="Screenshot: full screen to clipboard" {
         spawn-sh "grim - | wl-copy";
     }
     Shift+Print hotkey-overlay-title="Screenshot: region to clipboard" {
-        spawn-sh "grim -g \"$(slurp)\" - | wl-copy";
+        spawn-sh "sel=$(slurp) || exit; [ -n \"$sel\" ] || exit; grim -g \"$sel\" - | wl-copy";
+    }
+    Mod+Shift+S hotkey-overlay-title="Screenshot: region to clipboard" {
+        spawn-sh "sel=$(slurp) || exit; [ -n \"$sel\" ] || exit; grim -g \"$sel\" - | wl-copy";
     }
     Ctrl+Print hotkey-overlay-title="Screenshot: region to file" {
-        spawn-sh "grim -g \"$(slurp)\" ~/Pictures/Screenshots/Screenshot-$(date +%Y%m%d-%H%M%S).png";
+        spawn-sh "sel=$(slurp) || exit; [ -n \"$sel\" ] || exit; mkdir -p ~/Pictures/Screenshots; grim -g \"$sel\" ~/Pictures/Screenshots/Screenshot-$(date +%Y%m%d-%H%M%S).png";
+    }
+    Mod+Shift+4 hotkey-overlay-title="Screenshot: region to file" {
+        spawn-sh "sel=$(slurp) || exit; [ -n \"$sel\" ] || exit; mkdir -p ~/Pictures/Screenshots; grim -g \"$sel\" ~/Pictures/Screenshots/Screenshot-$(date +%Y%m%d-%H%M%S).png";
     }
 
     // === Session management ===

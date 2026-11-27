@@ -9,5 +9,6 @@
     ./swaybg.nix
     ./niri.nix
     ./fcitx.nix
+    ./rust.nix
   ];
 }

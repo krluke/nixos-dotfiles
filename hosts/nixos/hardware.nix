@@ -14,7 +14,7 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/f3643cf0-937f-49e7-ba70-0dce002af27e";
+    { device = "/dev/disk/by-uuid/5e5955ff-a174-4b77-88c8-af6615180278";
       fsType = "ext4";
     };
 
@@ -28,4 +28,5 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.enableRedistributableFirmware = true;
 }

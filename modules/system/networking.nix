@@ -1,8 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 {
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   networking.networkmanager.wifi.macAddress = "preserve";
+  networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
+  networking.firewall.checkReversePath = false;
 
   # --- College 802.1X speed fixes (MT7925 + roaming APs) ---
   # Disable WiFi powersave: MediaTek cards stall on 802.1X with powersave on.

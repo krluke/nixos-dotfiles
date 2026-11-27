@@ -4,7 +4,7 @@
     enable = true;
     settings = {
       user.name = "krluke";
-      user.email = "krluke@example.com";
+      user.email = "luke_kobayashi@outlook.com";
       alias = {
         st = "status";
         co = "checkout";
