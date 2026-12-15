@@ -13,9 +13,11 @@
     tree
     gh
     nodejs
+    nuclei
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.opencode
     proton-vpn
     proton-vpn-cli
     wireguard-tools
+    clamav
   ];
 }
